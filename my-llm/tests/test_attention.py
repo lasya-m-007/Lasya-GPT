@@ -1,10 +1,17 @@
+
 import torch
 from llm.attention import SelfAttention
 
-attention = SelfAttention(8)
+# Create self-attention layer
+embedding_dim = 8
+attention = SelfAttention(embedding_dim)
 
+# Create sample input
 X = torch.randn(2, 5, 8)
 
-output, weights = attention(X)
+# Run attention
+output = attention(X)
 
+# Display shapes
+print("Input shape:", X.shape)
 print("Output shape:", output.shape)
