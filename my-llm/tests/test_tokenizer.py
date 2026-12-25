@@ -1,13 +1,18 @@
 
 from llm.tokenizer import Tokenizer
 
-text = "The cat chased the mouse"
+tokenizer = Tokenizer(num_merges=100)
 
-tokenizer = Tokenizer()
+sample_text = "low lower lowest lowly"
 
-tokenizer.fit(text)
+tokenizer.fit(sample_text)
 
-print("Vocabulary:", tokenizer.vocab)
-print("Encoded:", tokenizer.encode(text))
-print("Decoded:", tokenizer.decode(tokenizer.encode(text)))
+encoded = tokenizer.encode("lower lowest lowly")
+decoded = tokenizer.decode(encoded)
+
 print("Vocabulary size:", tokenizer.vocab_size())
+print("Merges learned:", tokenizer.merges)
+print("Encoded:", encoded)
+print("Decoded:", decoded)
+
+assert decoded == "lower lowest lowly"
