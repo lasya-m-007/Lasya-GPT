@@ -1,16 +1,18 @@
-
 from dataclasses import dataclass, asdict
 
 
 @dataclass
 class GPTConfig:
     vocab_size: int = 8000
-    embedding_dim: int = 256
-    num_heads: int = 4
-    hidden_dim: int = 1024
+
+    # Architecture
+    embedding_dim: int = 320
+    num_heads: int = 10
+    hidden_dim: int = 1280
     num_layers: int = 4
     max_sequence_length: int = 128
 
+    # Training
     batch_size: int = 32
     learning_rate: float = 3e-4
     weight_decay: float = 0.01
